@@ -1428,6 +1428,16 @@ async function askUnsaved(names: string[]): Promise<'cancel' | 'discard' | 'save
   return res.value === 'save' ? 'save' : 'discard';
 }
 
+async function switchTabByOffset(delta: number): Promise<void> {
+  if (!state.tabs.length || !state.currentPath) return;
+  if (el.modalRoot && el.modalRoot.childElementCount > 0) return;
+  const idx = state.tabs.findIndex((t) => t.path === state.currentPath);
+  if (idx < 0) return;
+  const next = (idx + delta + state.tabs.length) % state.tabs.length;
+  const target = state.tabs[next];
+  if (target && target.path !== state.currentPath) await activateTab(target.path);
+}
+
 async function activateTab(path: string) {
   if (path === state.currentPath) return;
   const t = state.tabs.find((x) => x.path === path);
@@ -2220,7 +2230,24 @@ function handleTableTab(cell: HTMLTableCellElement, shift: boolean, e: KeyboardE
   markDirty(true);
 }
 
+function isTabSwitchShortcut(e: KeyboardEvent): boolean {
+  if (e.ctrlKey && !e.metaKey && !e.altKey && e.code === 'Tab') return true;
+  if (e.metaKey && e.shiftKey && !e.ctrlKey && !e.altKey && (e.code === 'BracketRight' || e.code === 'BracketLeft')) return true;
+  return false;
+}
+
+function tabSwitchDirection(e: KeyboardEvent): number {
+  if (e.shiftKey) return -1;
+  return 1;
+}
+
 function handleEditorKeyDown(e: KeyboardEvent) {
+  if (isTabSwitchShortcut(e)) {
+    e.preventDefault();
+    e.stopPropagation();
+    void switchTabByOffset(tabSwitchDirection(e));
+    return;
+  }
   if (state.mode !== 'edit') return;
   if (slashOpen) {
     if (e.key === 'ArrowDown') {
@@ -3745,6 +3772,11 @@ function bindEvents() {
   });
 
   window.addEventListener('keydown', (e) => {
+    if (isTabSwitchShortcut(e)) {
+      e.preventDefault();
+      void switchTabByOffset(tabSwitchDirection(e));
+      return;
+    }
     if (!(e.metaKey || e.ctrlKey)) return;
     const k = e.key.toLowerCase();
     if (k === 's') {
@@ -3987,6 +4019,11 @@ async function runSelfTest() {
     await openFileByPath(secondPath);
     await activateTab(docPath);
     check('tabs_two_and_switch', state.tabs.length === 2 && state.currentPath === docPath && state.currentName === 'sample.html', JSON.stringify(state.tabs.map((t) => t.name)));
+    await switchTabByOffset(1);
+    const swNext = state.currentPath === secondPath;
+    await switchTabByOffset(-1);
+    const swPrev = state.currentPath === docPath;
+    check('tab_switch_offset', swNext && swPrev, `next=${swNext} prev=${swPrev} current=${state.currentPath}`);
     await activateTab(secondPath);
     await closeTab(secondPath);
     check('tab_close', state.tabs.length === 1 && state.currentPath === docPath, JSON.stringify(state.tabs.map((t) => t.name)));

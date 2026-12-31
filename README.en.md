@@ -204,6 +204,7 @@ If you prefer not to configure a default library, pass `--root /path/to/library`
 | `⌘⇧B` | Toggle links/backlinks panel |
 | `⌘N` | New document |
 | `⌘W` | Close current tab |
+| `⌃Tab` / `⌃⇧Tab` | Next / previous tab (also `⌘⇧]` / `⌘⇧[`) |
 | `⌘,` | Open settings |
 | `⌘Z` / `⌘⇧Z` | Undo / redo |
 | `⌘B` / `⌘I` / `⌘U` | Bold / italic / underline |
