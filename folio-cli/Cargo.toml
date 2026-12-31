@@ -1,0 +1,13 @@
+[package]
+name = "folio-cli"
+version = "0.1.0"
+edition = "2021"
+description = "Folio 本地 CLI 与 MCP 服务"
+
+[[bin]]
+name = "folio-cli"
+path = "src/main.rs"
+
+[dependencies]
+folio-core = { path = "../folio-core" }
+serde_json = "1"

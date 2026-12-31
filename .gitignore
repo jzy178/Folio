@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+
+# Frontend build output
+dist/
+dist-ssr/
+*.local
+
+# Rust / Tauri build artifacts
+target/
+src-tauri/target/
+folio-cli/target/
+folio-core/target/
+src-tauri/gen/
+
+# Packaged artifacts & local test output
+*.dmg
+*.app
+*.pkg
+*.log
+
+# Local environment / secrets
+.env
+.env.*
+!.env.example
+
+# Editor & OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+*.swp

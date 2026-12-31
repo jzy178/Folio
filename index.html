@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Folio</title>
+  </head>
+  <body>
+    <div id="app">
+      <header id="titlebar" data-tauri-drag-region="deep">
+        <div class="tb-spacer" data-tauri-drag-region></div>
+        <button id="btn-sidebar" class="tb-icon" title="显示 / 隐藏侧栏" data-icon="sidebar"></button>
+        <button id="btn-settings" class="tb-icon" title="设置 ⌘," data-icon="settings"></button>
+        <button id="btn-save" hidden title="保存 ⌘S">
+          <span class="save-ico" data-icon="save"></span>
+          <span>保存</span>
+        </button>
+      </header>
+
+      <div id="layout">
+        <aside id="sidebar">
+          <div id="sidebar-files">
+            <div class="sb-head">
+              <div class="sb-head-row">
+                <span class="sb-label">文件库</span>
+                <span class="flex1"></span>
+                <button id="btn-search-sb" class="icon-btn" title="全局搜索 ⌘⇧F" data-icon="search"></button>
+                <button id="btn-new-file" class="icon-btn" title="新建文件" data-icon="plus"></button>
+                <button id="btn-new-folder" class="icon-btn" title="新建文件夹" data-icon="folderPlus"></button>
+                <button id="btn-refresh" class="icon-btn" title="刷新文件列表" data-icon="refresh"></button>
+              </div>
+              <button id="btn-open-folder" class="sb-folder" title="点击切换文件库，右键打开更多操作">
+                <span class="sb-folder-ico" data-icon="folder"></span>
+                <span id="library-name">选择文件夹…</span>
+              </button>
+            </div>
+            <div id="file-tree" class="file-tree"></div>
+            <div class="sb-foot">
+              <button id="btn-open-file-sb" class="link-btn">打开单个 HTML 文件…</button>
+            </div>
+          </div>
+          <div id="sidebar-outline" hidden>
+            <div class="sb-head">
+              <div class="sb-head-row">
+                <span class="sb-label">大纲</span>
+                <span class="flex1"></span>
+                <button id="btn-ol-refresh" class="icon-btn" title="刷新大纲" data-icon="refresh"></button>
+                <button id="btn-ol-close" class="icon-btn" title="收起大纲，回到文件列表" data-icon="close"></button>
+              </div>
+            </div>
+            <div id="ol-body" class="bl-body"></div>
+          </div>
+        </aside>
+
+        <main id="main">
+          <section id="welcome">
+            <div class="welcome-inner">
+              <div class="w-logo"><img src="/icon.png" alt="Folio"></div>
+              <h1>Folio</h1>
+              <p class="w-sub">把 HTML 当文档写 —— 所见即所得，文件都在自己硬盘上</p>
+              <div class="w-actions">
+                <button id="w-open-folder" class="w-btn primary">
+                  <span class="w-ico" data-icon="folder"></span>打开文件夹（文件库）
+                </button>
+                <button id="w-open-file" class="w-btn">
+                  <span class="w-ico" data-icon="file"></span>打开 HTML 文件
+                </button>
+                <button id="w-new-file" class="w-btn">
+                  <span class="w-ico" data-icon="plus"></span>新建文档
+                </button>
+              </div>
+              <div id="w-recent" class="w-recent" hidden>
+                <div class="w-recent-title">最近打开</div>
+                <div id="w-recent-list"></div>
+              </div>
+            </div>
+          </section>
+
+          <section id="workspace" hidden>
+            <div id="tabbar"></div>
+            <div id="toolbar">
+              <div id="format-tools">
+                <div class="tb-group">
+                  <button class="tbtn" data-cmd="undo" data-icon="undo" title="撤销 ⌘Z"></button>
+                  <button class="tbtn" data-cmd="redo" data-icon="redo" title="重做 ⇧⌘Z"></button>
+                </div>
+                <div class="tb-sep"></div>
+                <div class="tb-group">
+                  <button class="tbtn" data-cmd="bold" data-icon="bold" title="加粗 ⌘B"></button>
+                  <button class="tbtn" data-cmd="italic" data-icon="italic" title="斜体 ⌘I"></button>
+                  <button class="tbtn" data-cmd="underline" data-icon="underline" title="下划线 ⌘U"></button>
+                  <button class="tbtn" data-cmd="strikeThrough" data-icon="strike" title="删除线"></button>
+                </div>
+                <div class="tb-sep"></div>
+                <div class="tb-group">
+                  <button class="tbtn txt" data-block="h1" title="一级标题">H1</button>
+                  <button class="tbtn txt" data-block="h2" title="二级标题">H2</button>
+                  <button class="tbtn txt" data-block="h3" title="三级标题">H3</button>
+                </div>
+                <div class="tb-sep"></div>
+                <div class="tb-group">
+                  <button class="tbtn" data-cmd="insertUnorderedList" data-icon="list" title="无序列表"></button>
+                  <button class="tbtn" data-cmd="insertOrderedList" data-icon="listOrdered" title="有序列表"></button>
+                  <button class="tbtn" data-block="blockquote" data-icon="quote" title="引用"></button>
+                  <button class="tbtn" data-block="pre" data-icon="code" title="代码块"></button>
+                </div>
+                <div class="tb-sep"></div>
+                <div class="tb-group">
+                  <button class="tbtn wide" data-action="insert-menu" title="插入：表格、待办、分割线、提示块、日期…">
+                    <span class="tbtn-plus" data-icon="plus"></span><span>插入</span>
+                  </button>
+                </div>
+                <div class="tb-sep"></div>
+                <div class="tb-group">
+                  <button class="tbtn" data-action="link" data-icon="link" title="链接"></button>
+                  <button class="tbtn" data-action="wikilink" data-icon="link2" title="插入双链（也可直接输入 [[文件名]]）"></button>
+                  <button class="tbtn" data-action="image" data-icon="image" title="插入图片"></button>
+                  <button class="tbtn" data-action="video" data-icon="video" title="插入视频"></button>
+                </div>
+              </div>
+              <div class="tb-spacer"></div>
+              <button id="btn-outline" class="tbtn" data-icon="outline" title="大纲面板 ⌘⇧O"></button>
+              <button id="btn-backlinks" class="tbtn" data-icon="link2" title="双链面板 ⌘⇧B"></button>
+              <div class="tb-group mode-switch" id="mode-switch">
+                <button class="seg active" data-mode="edit">编辑</button>
+                <button class="seg" data-mode="preview">预览</button>
+                <button class="seg" data-mode="source">源码</button>
+              </div>
+            </div>
+            <div id="editor-area">
+              <div id="stage">
+                <iframe id="editor-frame" sandbox="allow-same-origin allow-scripts"></iframe>
+                <textarea id="source-editor" spellcheck="false" hidden></textarea>
+              </div>
+              <aside id="backlinks" hidden>
+                <div class="bl-head">
+                  <span class="bl-title">双链</span>
+                  <span class="flex1"></span>
+                  <button id="btn-bl-refresh" class="icon-btn" title="刷新链接" data-icon="refresh"></button>
+                  <button id="btn-bl-close" class="icon-btn" title="关闭" data-icon="close"></button>
+                </div>
+                <div id="bl-body" class="bl-body"></div>
+              </aside>
+            </div>
+            <footer id="statusbar">
+              <span id="status-path"></span>
+              <span id="status-right">
+                <span id="status-count"></span>
+                <span id="status-state">已保存</span>
+              </span>
+            </footer>
+          </section>
+        </main>
+      </div>
+    </div>
+    <div id="drop-overlay">
+      <div class="drop-card">
+        <span class="drop-ico" data-icon="file"></span>
+        <div class="drop-title">松开，用 Folio 打开</div>
+        <div class="drop-sub">支持一次拖入多个 HTML 文件</div>
+      </div>
+    </div>
+    <div id="palette-root" hidden>
+      <div class="pal-overlay" id="pal-overlay">
+        <div class="palette">
+          <div class="pal-head">
+            <span class="pal-ico" id="pal-ico"></span>
+            <input id="pal-input" type="text" spellcheck="false" autocomplete="off" />
+            <span class="pal-esc">Esc</span>
+          </div>
+          <div class="pal-results" id="pal-results"></div>
+          <div class="pal-foot">↑↓ 选择　↵ 打开　Esc 关闭</div>
+        </div>
+      </div>
+    </div>
+    <div id="ctx-menu" hidden></div>
+    <div id="slash-menu" hidden></div>
+    <div id="sel-toolbar" hidden></div>
+    <div id="modal-root"></div>
+    <div id="toast-root"></div>
+    <div id="tooltip" role="tooltip"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
