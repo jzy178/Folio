@@ -8,6 +8,8 @@
 
 ![平台 macOS 11+](https://img.shields.io/badge/platform-macOS%2011%2B-000000)
 
+![License MIT](https://img.shields.io/badge/license-MIT-4CAF50)
+
 
 
 ***
@@ -348,4 +350,4 @@ Folio/
 
 ## License
 
-开源协议待补充，正式发布前会在这里补上 LICENSE 文件。
+本项目基于 [MIT License](LICENSE) 开源，Copyright (c) 2026 jzy178。

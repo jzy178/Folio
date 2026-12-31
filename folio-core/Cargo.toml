@@ -1,6 +1,7 @@
 [package]
 name = "folio-core"
 version = "0.1.0"
+license = "MIT"
 edition = "2021"
 description = "Folio 文档库核心能力（CLI 与 MCP 共用）"
 

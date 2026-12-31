@@ -1,6 +1,7 @@
 [package]
 name = "folio"
 version = "0.1.0"
+license = "MIT"
 description = "Folio — HTML 文档编辑器"
 authors = ["Folio contributors"]
 edition = "2021"
