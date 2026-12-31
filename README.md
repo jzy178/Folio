@@ -1,5 +1,7 @@
 # Folio
 
+简体中文 | [English](README.en.md)
+
 
 
 ![Folio 折角便签宠图标](public/icon.png)
